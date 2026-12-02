@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const Tarea = require("../models/Tarea");
-const auth = require("../middleware/auth");
+
 
 /* =========================
    GET - TODAS LAS TAREAS
