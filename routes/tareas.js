@@ -7,7 +7,7 @@ const Tarea = require("../models/Tarea");
 ========================= */
 router.get("/", async (req, res) => {
   try {
-    const tareas = await Tarea.find().populate("usuario", "nombre email");
+    const tareas = await Tarea.find();
     res.json(tareas);
   } catch (error) {
     res.status(500).json({ mensaje: "Error al obtener tareas" });
@@ -21,7 +21,7 @@ router.post("/", async (req, res) => {
   try {
     const nuevaTarea = new Tarea({
       ...req.body,
-      usuario: req.usuario.id
+     
     });
 
     await nuevaTarea.save();
