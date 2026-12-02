@@ -5,7 +5,6 @@ const TareaSchema = new mongoose.Schema({
   descripcion: String,
    tecnico: { type: String, default: "" },
   completada: { type: Boolean, default: false },
-  
   fechaCreacion: { type: Date, default: Date.now },
   fechaActualizacion: { type: Date }
 });
