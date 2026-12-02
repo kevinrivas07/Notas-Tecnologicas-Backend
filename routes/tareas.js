@@ -1,12 +1,12 @@
 const express = require("express");
 const router = express.Router();
 const Tarea = require("../models/Tarea");
-
+const auth = require("../middleware/auth");
 
 /* =========================
    GET - TODAS LAS TAREAS
 ========================= */
-router.get("/", auth, async (req, res) => {
+router.get("/", async (req, res) => {
   try {
     const tareas = await Tarea.find().populate("usuario", "nombre email");
     res.json(tareas);
@@ -18,7 +18,7 @@ router.get("/", auth, async (req, res) => {
 /* =========================
    POST - CREAR TAREA
 ========================= */
-router.post("/", auth, async (req, res) => {
+router.post("/", async (req, res) => {
   try {
     const nuevaTarea = new Tarea({
       ...req.body,
@@ -35,7 +35,7 @@ router.post("/", auth, async (req, res) => {
 /* =========================
    PUT - ACTUALIZAR TAREA
 ========================= */
-router.put("/:id", auth, async (req, res) => {
+router.put("/:id", async (req, res) => {
   try {
     const tarea = await Tarea.findByIdAndUpdate(
       req.params.id,
@@ -56,7 +56,7 @@ router.put("/:id", auth, async (req, res) => {
 /* =========================
    DELETE - ELIMINAR TAREA
 ========================= */
-router.delete("/:id", auth, async (req, res) => {
+router.delete("/:id", async (req, res) => {
   try {
     const tarea = await Tarea.findByIdAndDelete(req.params.id);
 
